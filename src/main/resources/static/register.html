@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FoodLink | Register</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="navbar navbar-elevated">
+            <div class="navbar-brand">
+                <span class="logo-dot"></span>
+                <span>FoodLink</span>
+            </div>
+            <div class="navbar-actions">
+                <button class="btn-ghost" onclick="window.location.href='/login.html'">Login</button>
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <section class="auth-shell">
+                <div class="auth-hero auth-hero-small">
+                    <div class="auth-hero-badge">Step 1 · Sign up</div>
+                    <h1 class="auth-hero-title">Join India’s surplus food network.</h1>
+                    <p class="auth-hero-text">
+                        Whether you are a donor kitchen or an NGO, FoodLink keeps your pickups structured,
+                        time-bound and traceable.
+                    </p>
+                    <div class="auth-hero-points">
+                        <div class="chip">For donors: hotels, restaurants, canteens</div>
+                        <div class="chip">For NGOs: community kitchens, shelters</div>
+                        <div class="chip chip-soft">Free to use for verified partners</div>
+                    </div>
+                </div>
+
+                <section class="auth-card auth-card-animated">
+                    <h2 class="auth-title">Create an account</h2>
+                    <p class="auth-subtitle">Tell us who you are and where you operate.</p>
+
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="name">Full name / Organisation name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Official email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" minlength="6" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">I am registering as</label>
+                            <select id="role" class="form-control" required>
+                                <option value="DONOR">Donor (Restaurant / Hotel / Canteen)</option>
+                                <option value="NGO">NGO</option>
+                            </select>
+                        </div>
+                        <div class="form-inline">
+                            <div class="form-group" style="flex:1">
+                                <label for="phone">Mobile number</label>
+                                <input type="tel" id="phone" class="form-control" placeholder="+91-XXXXXXXXXX">
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label for="pincode">PIN code</label>
+                                <input type="text" id="pincode" class="form-control" maxlength="6">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="addressLine">Address (flat / street / landmark)</label>
+                            <input type="text" id="addressLine" class="form-control">
+                            <div class="inline-hint">Use Indian address format for smooth pickups</div>
+                        </div>
+                        <div class="form-inline">
+                            <div class="form-group" style="flex:1">
+                                <label for="city">City</label>
+                                <input type="text" id="city" class="form-control">
+                            </div>
+                            <div class="form-group" style="flex:1">
+                                <label for="state">State</label>
+                                <input type="text" id="state" class="form-control">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-primary-elevated">Create account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        Already registered?
+                        <a href="/login.html">Login instead</a>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FoodLink | Donor Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="page-wrapper">
+
+        <!-- ===== NAVBAR ===== -->
+        <header class="navbar navbar-elevated">
+            <div class="navbar-brand">
+                <span class="logo-dot"></span>
+                <span>FoodLink Donor</span>
+            </div>
+
+            <div class="navbar-actions">
+                <span id="userNameLabel" class="text-muted"></span>
+                <button class="btn-ghost" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <!-- ===== DASHBOARD LAYOUT ===== -->
+        <div class="dashboard-layout">
+
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar sidebar-animated">
+                <div>
+                    <div class="sidebar-section-title">Overview</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <span class="icon">📊</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <strong>Donation tips</strong>
+                    <p>
+                        Pack food hygienically, label clearly, and schedule pickups
+                        before the expiry time.
+                    </p>
+                </div>
+            </aside>
+
+            <!-- ===== MAIN CONTENT ===== -->
+            <main class="main-content">
+
+                <!-- PAGE HEADER -->
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Your surplus food impact</div>
+                        <div class="page-subtitle">
+                            Track your donations and create new ones in a few clicks.
+                        </div>
+                    </div>
+
+                    <button class="btn-sm btn-outline" onclick="loadDonations()">
+                        Refresh
+                    </button>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+                <section class="summary-grid summary-grid-animated" id="donorSummary"></section>
+
+                <!-- DONATIONS SECTION -->
+                <section class="card-list card-list-animated">
+
+                    <div class="card-list-header">
+                        <div class="card-list-title">Active & recent donations</div>
+                        <button class="btn-sm btn-outline" onclick="toggleNewDonation()">
+                            + New donation
+                        </button>
+                    </div>
+
+                    <!-- NEW DONATION DRAWER -->
+                    <div id="newDonationDrawer" class="drawer" style="display:none;">
+                        <div class="drawer-title">Create surplus food donation</div>
+
+                        <form id="donationForm">
+
+                            <div class="drawer-grid">
+
+                                <div class="form-group">
+                                    <label for="foodName">Food name</label>
+                                    <input id="foodName" class="form-control" placeholder="e.g., Veg biryani trays"
+                                        required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="quantity">Approx. quantity</label>
+                                    <input id="quantity" class="form-control" placeholder="e.g., 50 plates" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="expiryTime">Safe till (expiry time)</label>
+                                    <input type="datetime-local" id="expiryTime" class="form-control" required>
+                                    <div class="inline-hint">
+                                        Use current day/time in IST
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="veg">Type</label>
+                                    <select id="veg" class="form-control">
+                                        <option value="true">Vegetarian</option>
+                                        <option value="false">Non-vegetarian</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="pickupPincode">Pickup PIN code</label>
+                                    <input id="pickupPincode" class="form-control" placeholder="e.g., 560001">
+                                </div>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="pickupAddress">Pickup address</label>
+                                <input id="pickupAddress" class="form-control"
+                                    placeholder="Flat / floor / street / landmark">
+                            </div>
+
+                            <div class="form-inline">
+                                <div class="form-group" style="flex:1">
+                                    <label for="pickupCity">City</label>
+                                    <input id="pickupCity" class="form-control">
+                                </div>
+
+                                <div class="form-group" style="flex:1">
+                                    <label for="pickupState">State</label>
+                                    <input id="pickupState" class="form-control">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Notes for NGO</label>
+                                <input id="notes" class="form-control"
+                                    placeholder="Packing, special handling, gate instructions, etc.">
+                            </div>
+
+                            <button type="submit" class="btn-primary">
+                                Create donation
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <!-- DONATION CARDS -->
+                    <div id="donationCards" class="donation-grid donation-grid-animated"></div>
+
+                    <!-- EMPTY STATE -->
+                    <div id="noDonations" class="no-data no-data-illustrated" style="display:none;">
+                        <img src="/images/empty-state-donations.svg" alt="" class="empty-illustration"
+                            aria-hidden="true" />
+                        <div class="no-data-text">
+                            <strong>No donations yet</strong>
+                            <span>Use “New donation” to share today’s surplus food with nearby NGOs.</span>
+                        </div>
+                    </div>
+
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <!-- SCRIPTS -->
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/donations.js"></script>
+    <script>
+        initDashboard('DONOR');
+    </script>
+
+</body>
+
+</html>

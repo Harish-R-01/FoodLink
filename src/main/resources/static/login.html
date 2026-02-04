@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FoodLink | Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="navbar navbar-elevated">
+            <div class="navbar-brand">
+                <span class="logo-dot"></span>
+                <span>FoodLink</span>
+            </div>
+            <div class="navbar-actions">
+                <span class="text-muted">Connecting surplus food with people in need</span>
+            </div>
+        </header>
+
+        <main class="auth-container">
+            <section class="auth-shell">
+                <div class="auth-hero">
+                    <div class="auth-hero-badge">India · Surplus Food Network</div>
+                    <h1 class="auth-hero-title">Redistribute good food, not waste.</h1>
+                    <p class="auth-hero-text">
+                        FoodLink helps restaurants, hotels and NGOs safely move surplus food to the people who need it,
+                        every single day.
+                    </p>
+                    <ul class="auth-hero-list">
+                        <li>Simple, secure login for donors and NGOs</li>
+                        <li>Time-sensitive pickups with clear expiry visibility</li>
+                        <li>Built for Indian addresses, PIN codes and workflows</li>
+                    </ul>
+                    <div class="auth-hero-meta">
+                        <span class="dot"></span> Trusted by community kitchens and NGOs
+                    </div>
+                </div>
+
+                <section class="auth-card auth-card-animated">
+                    <h2 class="auth-title">Welcome back</h2>
+                    <p class="auth-subtitle">Login to your FoodLink account</p>
+
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Enter your password"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="role">Login as</label>
+                            <select id="role" class="form-control" required>
+                                <option value="DONOR">Donor (Restaurant / Hotel / Canteen)</option>
+                                <option value="NGO">NGO</option>
+                                <option value="ADMIN">Admin</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary btn-primary-elevated">Login</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        New to FoodLink?
+                        <a href="/register.html">Create an account</a>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/js/auth.js"></script>
+</body>
+
+</html>

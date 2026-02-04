@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FoodLink | Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="navbar navbar-elevated">
+            <div class="navbar-brand">
+                <span class="logo-dot"></span>
+                <span>FoodLink Admin</span>
+            </div>
+            <div class="navbar-actions">
+                <span id="userNameLabel" class="text-muted"></span>
+                <button class="btn-ghost" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar sidebar-animated">
+                <div>
+                    <div class="sidebar-section-title">Monitor</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <span><span class="icon">📈</span>Platform overview</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <strong>Admin view</strong>
+                    Keep an eye on high-urgency donations and ensure a healthy donor–NGO balance.
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Platform health</div>
+                        <div class="page-subtitle">Snapshot of users and donation activity on FoodLink.</div>
+                    </div>
+                    <div>
+                        <button class="btn-sm btn-outline" onclick="loadAdminData()">Refresh</button>
+                    </div>
+                </div>
+
+                <section class="summary-grid summary-grid-animated" id="adminSummary"></section>
+
+                <section class="card-list card-list-animated" style="margin-bottom: 0.9rem;">
+                    <div class="card-list-header">
+                        <div class="card-list-title">Registered users</div>
+                    </div>
+                    <div id="adminUsers" class="donation-grid donation-grid-animated"></div>
+                    <div id="noUsers" class="no-data no-data-illustrated" style="display: none;">
+                        <img src="/images/empty-state-donations.svg" alt="" class="empty-illustration"
+                            aria-hidden="true" />
+                        <div class="no-data-text">
+                            <strong>No users found</strong>
+                            <span>As new donors and NGOs register, they will start appearing here.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card-list card-list-animated">
+                    <div class="card-list-header">
+                        <div class="card-list-title">All donations</div>
+                    </div>
+                    <div id="adminDonations" class="donation-grid donation-grid-animated"></div>
+                    <div id="noAdminDonations" class="no-data no-data-illustrated" style="display: none;">
+                        <img src="/images/empty-state-donations.svg" alt="" class="empty-illustration"
+                            aria-hidden="true" />
+                        <div class="no-data-text">
+                            <strong>No donations created yet</strong>
+                            <span>Once donors start posting surplus food, you’ll see activity metrics here.</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/donations.js"></script>
+    <script>
+        initDashboard('ADMIN');
+    </script>
+</body>
+
+</html>

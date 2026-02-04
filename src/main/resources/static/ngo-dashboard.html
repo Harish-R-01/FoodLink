@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>FoodLink | NGO Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <header class="navbar navbar-elevated">
+            <div class="navbar-brand">
+                <span class="logo-dot"></span>
+                <span>FoodLink NGO</span>
+            </div>
+            <div class="navbar-actions">
+                <span id="userNameLabel" class="text-muted"></span>
+                <button class="btn-ghost" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div class="dashboard-layout">
+            <aside class="sidebar sidebar-animated">
+                <div>
+                    <div class="sidebar-section-title">Overview</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link active">
+                                <span><span class="icon">📦</span>Available donations</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <strong>Pickup best practices</strong>
+                    Coordinate timing with donors and carry appropriate containers for safe food transport.
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <div class="page-header">
+                    <div>
+                        <div class="page-title">Plan today’s pickups</div>
+                        <div class="page-subtitle">View time-sensitive donations and mark pickups as completed.</div>
+                    </div>
+                    <div>
+                        <button class="btn-sm btn-outline" onclick="loadAvailableDonations()">Refresh</button>
+                    </div>
+                </div>
+
+                <section class="summary-grid summary-grid-animated" id="ngoSummary"></section>
+
+                <section class="card-list card-list-animated" style="margin-bottom: 0.9rem;">
+                    <div class="card-list-header">
+                        <div class="card-list-title">Available nearby donations</div>
+                    </div>
+                    <div id="availableDonations" class="donation-grid donation-grid-animated"></div>
+                    <div id="noAvailable" class="no-data no-data-illustrated" style="display: none;">
+                        <img src="/images/empty-state-donations.svg" alt="" class="empty-illustration"
+                            aria-hidden="true" />
+                        <div class="no-data-text">
+                            <strong>No active donations right now</strong>
+                            <span>Check back in a bit or use Refresh to see new offers from donors.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card-list card-list-animated">
+                    <div class="card-list-header">
+                        <div class="card-list-title">Your accepted pickups</div>
+                    </div>
+                    <div id="ngoRequests" class="donation-grid donation-grid-animated"></div>
+                    <div id="noRequests" class="no-data no-data-illustrated" style="display: none;">
+                        <img src="/images/empty-state-donations.svg" alt="" class="empty-illustration"
+                            aria-hidden="true" />
+                        <div class="no-data-text">
+                            <strong>No pickups assigned</strong>
+                            <span>Accept a donation to see it here and track the pickup status.</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/donations.js"></script>
+    <script>
+        initDashboard('NGO');
+    </script>
+</body>
+
+</html>
