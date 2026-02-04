@@ -1,6 +1,6 @@
 # FoodLink – Surplus Food Distribution Platform
 
-FoodLink is an India-focused web application that connects food service providers (restaurants, hotels, canteens) with NGOs to redistribute surplus food efficiently.
+FoodLink is anweb application that connects food service providers (restaurants, hotels, canteens) with NGOs to redistribute surplus food efficiently.
 
 ## Tech Stack
 
